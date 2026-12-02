@@ -164,6 +164,9 @@ export function createWorld(random) {
     let points = ORB.points * state.multiplier;
     if (state.fluxActive) points += FLUX.fluxBonus;
     state.score += points;
+    // A Flux harvest refunds a little charge, so chaining orbs while time is bent
+    // keeps the bend alive instead of draining it dry.
+    if (state.fluxActive) state.energy = Math.min(100, state.energy + 2);
     state.orbsCollected += 1;
     state.orbsTotal += 1;
     burst(orb.x, orb.y, '#ffd34d', 14, 260);

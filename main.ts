@@ -18,6 +18,8 @@ cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+} else {
+  console.error('main.ts: warning: screenshots/ is missing; buildDossier will refuse the entry');
 }
 
 // The scorer's own caps: only text_max_bytes shapes the bytes; the others refuse an
@@ -34,7 +36,11 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossier = buildDossier(out, caps);
+  // Fail loudly here, not at the grader, if the dossier is malformed JSON.
+  // (buildDossier returns bytes, so decode them before parsing.)
+  JSON.parse(Buffer.from(dossier).toString('utf8'));
+  writeFileSync(join(out, 'dossier.json'), dossier);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap

@@ -89,12 +89,13 @@ export function createRenderer(canvas) {
   function drawOrb(orb, elapsed) {
     const pulse = 1 + 0.14 * Math.sin(elapsed * 5 + orb.phase);
     const radius = orb.radius * pulse;
-    const glow = context.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, radius * 3.2);
-    glow.addColorStop(0, 'rgba(255, 157, 0, 0.55)');
+    // A wide, warm halo so each orb still reads at thumbnail size.
+    const glow = context.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, radius * 3.8);
+    glow.addColorStop(0, 'rgba(255, 157, 0, 0.62)');
     glow.addColorStop(1, 'rgba(255, 157, 0, 0)');
     context.fillStyle = glow;
     context.beginPath();
-    context.arc(orb.x, orb.y, radius * 3.2, 0, Math.PI * 2);
+    context.arc(orb.x, orb.y, radius * 3.8, 0, Math.PI * 2);
     context.fill();
     context.fillStyle = PALETTE.orb;
     context.beginPath();
@@ -399,7 +400,7 @@ export function createRenderer(canvas) {
         FIELD.width / 2, FIELD.height / 2, FIELD.height * 0.78,
       );
       tint.addColorStop(0, 'rgba(178, 107, 255, 0)');
-      tint.addColorStop(1, 'rgba(178, 107, 255, 0.30)');
+      tint.addColorStop(1, 'rgba(178, 107, 255, 0.36)');
       context.fillStyle = tint;
       context.fillRect(0, 0, FIELD.width, FIELD.height);
     }
